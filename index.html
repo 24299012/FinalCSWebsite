@@ -81,6 +81,12 @@
 						<h1>Best Band</h1>
 						<h2>The Band Known as RadioHead</h2>
 						<p>This is a fan website for the band RadioHead. They are very popular as a sadder alternative band. They are my personal favorite band.</p>
+
+						<!-- Random album generator -->
+						<div id="albumbox">
+	<button type="button" onclick="randomAlbum()">Random album</button>
+	<p id="album">Click the button to pick a Radiohead album.</p>
+</div>
 					</div>
 				</div> 
 
@@ -101,5 +107,31 @@
 			</div>
 		</div>
 	</div>
+
+<script>
+// An array of objects: each album has a title, year, and a song to start with
+var albums = [
+	{title: "Pablo Honey", year: 1993, song: "Creep"},
+	{title: "The Bends", year: 1995, song: "Fake Plastic Trees"},
+	{title: "OK Computer", year: 1997, song: "Paranoid Android"},
+	{title: "Kid A", year: 2000, song: "Everything In Its Right Place"},
+	{title: "Amnesiac", year: 2001, song: "Pyramid Song"},
+	{title: "Hail to the Thief", year: 2003, song: "There There"},
+	{title: "In Rainbows", year: 2007, song: "Reckoner"},
+	{title: "The King of Limbs", year: 2011, song: "Lotus Flower"},
+	{title: "A Moon Shaped Pool", year: 2016, song: "Burn the Witch"}
+];
+
+// Runs when the button is clicked
+function randomAlbum() {
+	var i = Math.floor(Math.random() * albums.length);
+	var a = albums[i];
+	var link = "https://www.youtube.com/results?search_query=Radiohead " + a.song;
+
+	document.getElementById("album").innerHTML =
+		"<b>" + a.title + "</b> (" + a.year + ")<br>" +
+		"Start with: <a href='" + link + "' target='_blank'>" + a.song + "</a>";
+}
+</script>
 </body>
 </html>
